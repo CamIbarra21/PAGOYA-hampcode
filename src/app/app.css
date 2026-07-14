@@ -1,0 +1,58 @@
+body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.contenedor {
+    max-width: 100px;
+    margin: 16px auto;
+    padding: 0 16px;
+}
+
+.espaciador {
+    flex: 1 1 auto;
+}
+
+.fila {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.columna {
+    display: flex;
+    flex-direction: column;
+}
+
+.dos-columnas {
+    display: flex;
+    flex-direction: column;
+}
+
+.ancho-completo {
+    grid-row: 1 / -1;
+}
+
+.error {
+    color: red;
+}
+
+.vacio {
+    text-align: center;
+    color: gray;
+}
+
+.con-saldos {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.tabla {
+    flex: 1;
+}
+
+.saldos {
+    min-width: 220px;
+}

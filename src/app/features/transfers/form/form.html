@@ -1,0 +1,89 @@
+<div class="contenedor">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>{{ isEditing ? 'Editar Transferencia' : 'Nueva Transferencia '}}</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            @if (error()) {
+                <p class="error">{{ error() }}</p>
+            }
+
+            <form [formGroup]="form" (ngSubmit)="save()" class="columna">
+                <mat-form-field appearance="outline">
+                    <mat-label>Cuenta origen</mat-label>
+                    <mat-select formControlName="origin">
+                        @for (a of accounts(); track a.id) {
+                            <mat-option [value]="a.id"> {{ a.id }} - {{ a.holder }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (origin.invalid && origin.touched) {
+                        <mat-error>La cuenta origen es obligatoria</mat-error>
+                    }
+                </mat-form-field>
+
+                @if (originAccount(); as account) {
+                    <p>Saldo disponible: <strong>S/. {{ account.balance | number: '1.2-2' }}</strong></p>
+                }
+
+                @if (originAccount() && (amountValue() ?? 0) > 0) {
+                    <p>Saldo resultante: <strong>S/. {{ resultingBalance() | number: '1.2-2' }}</strong></p>
+                }
+                
+                @if (insufficientBalance()) {
+                    <p class="error">Saldo insuficiente para esta transferencia</p>
+                }
+            
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Cuenta destino</mat-label>
+                    <mat-select formControlName="destination">
+                        @for (a of accounts(); track a.id) {
+                            <mat-option [value]="a.id"> {{ a.id }} - {{ a.holder }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (destination.invalid && destination.touched) {
+                        <mat-error>La cuenta destino es obligatoria</mat-error>
+                    }
+                </mat-form-field>
+
+                @if (form.errors?.['sameAccount'] && destination.touched) {
+                    <p class="error">La cuenta de origen y destino no pueden ser iguales</p>
+                }
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Monto</mat-label>
+                    <span matTextPrefix>S</span>
+                    <input matInput type="number" formControlName="amount" min="0.1" step="0.01" placeholder="0.00">
+                    @if (amount.invalid && amount.touched) {
+                        <mat-error>Ingrese un monto válido (mayor a 0)</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Moneda</mat-label>
+                    <mat-select formControlName="currency">
+                        <mat-option value="PEN">PEN - soles</mat-option>
+                        <mat-option value="USD">USD - dolares</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Descripción</mat-label>
+                    <input matInput type="text" formControlName="description" maxlength="100">
+                    @if (description.invalid && description.touched) {
+                        <mat-error>La descripción es requerida (min. 5 caracteres)</mat-error>
+                    }
+                </mat-form-field>                
+            </form>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+            <a mat-button routerLink="/transfers">Cancelar</a>
+            <button mat-raised-button routerLink="/transfers" (click)="save()"
+             [disabled]="form.invalid || loading() || insufficientBalance()">
+                {{ loading() ? 'Guardando...' : (isEditing ? 'Actualizar' : 'Crear transferencia') }}
+            </button>
+        </mat-card-actions>
+    </mat-card>
+</div>

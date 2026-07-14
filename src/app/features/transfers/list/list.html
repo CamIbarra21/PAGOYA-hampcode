@@ -1,0 +1,79 @@
+<div class="contenedor">
+    <h1>TRANSFERENCIAS <small>({{ transfers().length }})</small></h1>
+
+    <div class="fila">
+        <mat-form-field appearance="outline">
+            <mat-label>Desde</mat-label>
+            <input matInput [matDatepicker]="fromPicker" [(ngModel)]="dateFrom" (ngModelChange)="applyFilters()"/>
+            <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+            <mat-datepicker #fromPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Hasta</mat-label>
+            <input matInput [matDatepicker]="toPicker" [(ngModel)]="dateTo" (ngModelChange)="applyFilters()"/>
+            <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+            <mat-datepicker #toPicker></mat-datepicker>
+        </mat-form-field>
+
+        <button mat-stroked-button (click)="clearFilters()">Limpiar</button>
+        <a mat-raised-button colors="accent" routerLink="/transfers/new">Nuevo</a>
+    </div>
+
+    @if (loading()) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    <div class="con-saldos">
+        <div class="tabla">
+            <table mat-table [dataSource]="transfers()">
+                <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef>#</th>
+                    <td mat-cell *matCellDef="let t">{{ t.id }}</td>
+                </ng-container>
+                <ng-container matColumnDef="origin">
+                    <th mat-header-cell *matHeaderCellDef>Origen</th>
+                    <td mat-cell *matCellDef="let t">{{ t.origin }}</td>
+                </ng-container>
+                <ng-container matColumnDef="destination">
+                    <th mat-header-cell *matHeaderCellDef>Destino</th>
+                    <td mat-cell *matCellDef="let t">{{ t.destination }}</td>
+                </ng-container>
+                <ng-container matColumnDef="amount">
+                    <th mat-header-cell *matHeaderCellDef>Monto</th>
+                    <td mat-cell *matCellDef="let t">S/. {{ t.amount | number: '1.2-2' }}</td>
+                </ng-container>
+                <ng-container matColumnDef="date">
+                    <th mat-header-cell *matHeaderCellDef>Fecha</th>
+                    <td mat-cell *matCellDef="let t">{{ t.date | date:'dd/MM/yyyy HH:mm' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>Acciones</th>
+                    <td mat-cell *matCellDef="let t">
+                        <a mat-button [routerLink]="['/transfers', t.id]">Ver</a>
+                        <a mat-button [routerLink]="['/transfers', t.id, 'edit']">Editar</a>
+                        <button mat-button color="warm" (click)="confirmDelete(t)">Eliminar</button>
+                    </td>
+                </ng-container>
+
+                <tr met-header-row *matHeaderRowDef="columns"></tr>
+                <tr mat-row *matRowDef="let row; columns: columns"></tr>
+            </table>
+
+            @if (transfers().length === 0 && !loading()) {
+                <p class="vacio">No hay transferencias registradas</p>
+            }
+        </div>
+
+        <div class="saldos">
+            <h3>Saldos</h3>
+            @for (a of accounts(); track a.id) {
+                <p>
+                    {{ a.id }} - {{ a.holder }}<br>
+                    <strong>S/. {{ a.balance | number: '1.2-2' }}</strong>
+                </p>
+            }
+        </div>
+    </div>
+</div>

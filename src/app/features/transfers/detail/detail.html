@@ -1,0 +1,29 @@
+<div class="contenedor">
+    @if (loading()) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+
+    @if (transfer(); as t) {
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Transferencia #{{ t.id }}</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <h2>S/. {{ t.amount | number: '1.2-2' }}</h2>
+                <div class="dos-columnas">
+                    <div><strong>Cuenta origen: </strong>{{ t.origin }}</div>
+                    <div><strong>Cuenta destino: </strong>{{ t.destination }}</div>
+                    <div><strong>Moneda: </strong>{{ t.currency }}</div>
+                    <div class="ancho-completo"><strong>Descripción: </strong>{{ t.description }}</div>
+                    <div class="ancho-completo"><strong>Fecha y hora: </strong>{{ t.date | date:'dd/MM/yyyy HH:mm:ss' }}</div>
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions align="end">
+                <a mat-button routerLink="/transfers">Volver a la lista</a>
+                <a mat-raised-button color="primary" [routerLink]="['/transfers', t.id, 'edit']">Editar</a>
+            </mat-card-actions>
+        </mat-card>
+    }
+</div>

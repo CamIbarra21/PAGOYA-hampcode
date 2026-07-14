@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+    margin: 0;
+    background-color: #e7d1ed;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 16px auto;
+  padding: 0 16px;
+}
+
+.fila {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.con-saldos {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.tabla {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.saldos {
+  min-width: 220px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.saldos h3 {
+  margin-top: 0;
+}
+
+.vacio {
+  text-align: center;
+  color: gray;
+  padding: 24px 0;
+}
+
+.table {
+  width: 100%;
+}
