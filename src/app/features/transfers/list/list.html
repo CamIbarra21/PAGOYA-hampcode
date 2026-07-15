@@ -16,8 +16,35 @@
             <mat-datepicker #toPicker></mat-datepicker>
         </mat-form-field>
 
+        <mat-form-field appearance="outline">
+            <mat-label>Cuenta origen</mat-label>
+            <mat-select [(ngModel)]="bankFilter" (ngModelChange)="onBankChange()">
+                <mat-option [value]="null">Todos</mat-option>
+                @for (b of banks(); track b) {
+                    <mat-option [value]="b">{{ b }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
         <button mat-stroked-button (click)="clearFilters()">Limpiar</button>
         <a mat-raised-button colors="accent" routerLink="/transfers/new">Nuevo</a>
+    </div>
+
+    <div class="fila">
+        <section>
+            <mat-checkbox
+                [checked]="hideOrderByAmount()"
+                (change)="onOrderByAmount()"
+            >
+                Ordenar por Monto
+            </mat-checkbox>
+            <mat-checkbox
+                [checked]="hideOrderByDate()"
+                (change)="onOrderByDate()"
+            >
+                Ordenar por Fecha
+            </mat-checkbox>
+        </section>
     </div>
 
     @if (loading()) {
@@ -75,5 +102,24 @@
                 </p>
             }
         </div>
+    </div>
+
+    <div class="columna">
+        <h2>Reporte de transacciones</h2>
+        <mat-list>
+            <mat-list-item>Monto total: {{ transferReport()?.totalAmount ?? 0 }}</mat-list-item>
+            <mat-divider></mat-divider>
+            <mat-list-item>Monto Promedio: {{ transferReport()?.averageAmount ?? 0 }}</mat-list-item>
+            <mat-divider></mat-divider>
+            @if (transferReport(); as report) {
+                @for (transfer of report.allOriginsAccounts; let i = $index; track transfer || $index) {
+                    <mat-list-item>
+                        Se tienen {{ report.transferPerOrigin?.[i] ?? 0 }} cuentas de origen para {{ transfer }}
+                    </mat-list-item>
+                }
+            } @else {
+                <mat-list-item>No hay cuentas de origen disponibles.</mat-list-item>
+            }
+        </mat-list>
     </div>
 </div>
