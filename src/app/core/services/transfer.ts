@@ -21,6 +21,48 @@ export class Transfer {
     return this.http.get<TransferResponse[]>(`${API_URL}/transfers`, {params})
   }
 
+  /*
+  1. Comparaciones numéricas y de fechas
+  field_gte → mayor o igual que.
+  field_lte → menor o igual que.
+  field_ne → distinto de.
+  field_gt → mayor que.
+  field_lt → menor que.
+  *GET /transfers?amount_gte=500
+  *GET /transfers?date_lte=2026-07-15
+  
+  2. Búsqueda por texto
+  q → búsqueda global en todos los campos.
+  field_like → búsqueda parcial (substring).
+  *GET /transfers?q=Rent
+  *GET /transfers?description_like=payment
+  
+  3. Igualdad exacta
+  field=value → filtra por coincidencia exacta.
+  *GET /accounts?bank=BCP
+  *GET /transfers?currency=PEN
+  
+  4. Ordenamiento
+  _sort → campo por el que ordenar.
+  _order → asc o desc.
+  *GET /transfers?_sort=amount&_order=desc
+  
+  Ejemplo:
+  getAll(filters?: { 
+    dateFrom?: string, 
+    dateTo?: string, 
+    minAmount?: number, 
+    description?: string 
+  }): Observable<TransferResponse[]> {
+    let params = new HttpParams();
+    if (filters?.dateFrom) params = params.set('date_gte', filters.dateFrom);
+    if (filters?.dateTo) params = params.set('date_lte', filters.dateTo + 'T23:59:59');
+    if (filters?.minAmount) params = params.set('amount_gte', filters.minAmount.toString());
+    if (filters?.description) params = params.set('description_like', filters.description);
+  
+    return this.http.get<TransferResponse[]>(`${API_URL}/transfers`, { params });
+  }
+  */
   getById(id: number): Observable<TransferResponse> {
     return this.http.get<TransferResponse>(`${API_URL}/transfers/${id}`);
   }
